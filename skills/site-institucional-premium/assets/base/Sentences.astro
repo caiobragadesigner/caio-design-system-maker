@@ -1,0 +1,7 @@
+---
+const sentences = (text: string) => text.split(/(?<=[.?!])\s+/);
+// One block per sentence, so line breaks fall between sentences (see DESIGN.md).
+interface Props { text: string; class?: string; }
+const { text, class: className } = Astro.props;
+---
+<p class={className}>{sentences(text).map(line => <span class="sentence">{line}</span>)}</p>

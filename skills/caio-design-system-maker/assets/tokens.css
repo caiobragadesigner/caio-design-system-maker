@@ -1,0 +1,151 @@
+/*
+ * Modelo de tokens do caio-design-system-maker.
+ * Três camadas: primitivo → semântico → componente.
+ * Componentes só leem semânticos. Trocar de tema remapeia só a camada semântica.
+ * Substitua os valores entre colchetes pelas decisões da etapa 3.
+ */
+
+@layer tokens {
+  :root {
+    /* ── 1. PRIMITIVOS: não mudam com o tema ──────────────────────────── */
+
+    /* Rampa da marca. Mesmo matiz; a lightness varia e o chroma cai nas pontas. */
+    --brand-10: oklch(0.20 0.04 [H]);
+    --brand-20: oklch(0.30 0.08 [H]);
+    --brand-30: oklch(0.40 0.12 [H]);
+    --brand-40: oklch(0.50 0.14 [H]);
+    --brand-50: oklch(0.60 0.14 [H]);
+    --brand-80: oklch(0.85 0.07 [H]);
+    --brand-90: oklch(0.93 0.04 [H]);
+    --brand-95: oklch(0.97 0.02 [H]);
+
+    /* Neutros, levemente tingidos pelo matiz da marca (ou cinza puro, se fizer sentido) */
+    --neutral-4:  oklch(0.14 0.005 [H]);
+    --neutral-6:  oklch(0.17 0.005 [H]);
+    --neutral-10: oklch(0.22 0.006 [H]);
+    --neutral-12: oklch(0.24 0.006 [H]);
+    --neutral-17: oklch(0.29 0.006 [H]);
+    --neutral-30: oklch(0.42 0.008 [H]);
+    --neutral-50: oklch(0.60 0.008 [H]);
+    --neutral-80: oklch(0.84 0.006 [H]);
+    --neutral-90: oklch(0.92 0.004 [H]);
+    --neutral-94: oklch(0.95 0.003 [H]);
+    --neutral-98: oklch(0.985 0.002 [H]);
+
+    /* Tipo */
+    --font-display: "[Fonte display]", [fallback métrico], serif;
+    --font-text: "[Fonte de texto]", system-ui, sans-serif;
+    --font-code: ui-monospace, "SF Mono", Menlo, monospace;
+
+    /* Espaço: base 4 */
+    --space-0: 0;
+    --space-025: 2px;
+    --space-050: 4px;
+    --space-100: 8px;
+    --space-150: 12px;
+    --space-200: 16px;
+    --space-300: 24px;
+    --space-400: 32px;
+    --space-500: 40px;
+    --space-600: 48px;
+    --space-800: 64px;
+    --space-1200: 96px;
+
+    /* Raio */
+    --radius-none: 0;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+    --radius-full: 9999px;
+
+    /* Motion (Emil Kowalski e Material 3) */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    --dur-press: 160ms;
+    --dur-tooltip: 125ms;
+    --dur-fast: 200ms;
+    --dur-overlay-in: 250ms;
+    --dur-overlay-out: 200ms;
+    --dur-sheet: 450ms;
+    --motion-distance: 8px;
+
+    /* Opacidade das camadas de estado (Material 3) */
+    --state-hover: 0.08;
+    --state-focus: 0.10;
+    --state-pressed: 0.10;
+    --state-dragged: 0.16;
+    --state-disabled: 0.38;
+
+    /* ── 2. SEMÂNTICOS · claro ────────────────────────────────────────── */
+
+    --color-bg: var(--neutral-98);
+    --color-bg-surface-1: var(--neutral-94);
+    --color-bg-surface-2: var(--neutral-90);
+    --color-text: var(--neutral-10);
+    --color-text-subtle: var(--neutral-30);
+    --color-border: var(--neutral-80);
+    --color-border-focus: var(--brand-40);
+    --color-action: var(--brand-40);
+    --color-on-action: var(--neutral-98);
+    --color-action-container: var(--brand-90);
+    --color-on-action-container: var(--brand-30);
+    /* status: success, warning, danger, info, cada um com bg e text */
+    /* dados: --color-data-1 … --color-data-8 numa ordem fixa testada para contraste entre vizinhas */
+
+    /* Papéis de tipo (tokens compostos) */
+    --type-body: 400 1rem/1.5 var(--font-text);
+    --type-label: 500 0.875rem/1.25rem var(--font-text);
+    --type-title: 500 1.375rem/1.75rem var(--font-text);
+    --type-headline: 400 2rem/2.5rem var(--font-display);
+    --type-display: 400 3.5rem/4rem var(--font-display);
+
+    color-scheme: light;
+  }
+
+  /* ── 2b. SEMÂNTICOS · escuro (composto à parte, sem inversão mecânica) ── */
+  :root[data-theme="dark"] {
+    --color-bg: var(--neutral-6);
+    --color-bg-surface-1: var(--neutral-12);
+    --color-bg-surface-2: var(--neutral-17);
+    --color-text: var(--neutral-90);
+    --color-text-subtle: var(--neutral-80);
+    --color-border: var(--neutral-30);
+    --color-border-focus: var(--brand-80);
+    --color-action: var(--brand-80);
+    --color-on-action: var(--brand-20);
+    --color-action-container: var(--brand-30);
+    --color-on-action-container: var(--brand-90);
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      /* repetir o mapeamento do escuro */
+    }
+  }
+
+  /* ── 2c. Contextos ─────────────────────────────────────────────────── */
+  @media (prefers-contrast: more) {
+    :root { --color-text-subtle: var(--color-text); --color-border: var(--neutral-50); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root { --motion-distance: 0px; } /* mantém opacidade; tira deslocamento */
+  }
+  [data-density="compact"] { --row-height: 32px; }
+  :root, [data-density="default"] { --row-height: 40px; }
+  [data-density="comfortable"] { --row-height: 48px; }
+
+  /* ── 3. COMPONENTE (exemplo) ───────────────────────────────────────── */
+  :root {
+    --button-primary-bg: var(--color-action);
+    --button-primary-text: var(--color-on-action);
+    --button-radius: var(--radius-md);
+    --button-padding-inline: var(--space-200);
+    --button-height: 44px;
+  }
+
+  /* Superfícies do navegador também seguem a paleta */
+  ::selection { background: var(--color-action-container); color: var(--color-on-action-container); }
+  :root { caret-color: var(--color-action); accent-color: var(--color-action); }
+  :focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+}

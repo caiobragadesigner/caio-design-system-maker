@@ -1,0 +1,40 @@
+---
+import '@fontsource-variable/sora';
+import '@fontsource-variable/manrope';
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#061d30" />
+    <title>Acesso à prévia | [Empresa]</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="gate-page">
+    <main class="gate">
+      <!-- ilustração opcional da marca -->
+      <div class="gate-panel">
+        <p class="gate-brand"><img src="/images/logo-branco.png" width="550" height="374" alt="[Nome da empresa]" fetchpriority="high" /></p>
+        <form class="gate-form" method="post" action="/acesso/" data-gate-form>
+          <p class="gate-label">Prévia privada</p>
+          <h1>Sua próxima conexão<br /><span>começa aqui.</span></h1>
+          <p class="gate-intro">Digite a senha para conhecer o novo site.</p>
+          <input type="hidden" name="next" value="/" data-gate-next />
+          <label for="gate-password">Senha de acesso</label>
+          <div class="gate-input">
+            <input id="gate-password" name="password" type="password" autocomplete="current-password" required autofocus aria-describedby="gate-error" data-gate-password />
+            <button type="button" aria-pressed="false" data-gate-toggle>Mostrar</button>
+          </div>
+          <p class="gate-error" id="gate-error" role="alert" data-gate-error></p>
+          <button type="submit" class="button button-light" data-gate-submit><span data-gate-submit-label>Entrar</span><Icon size={20} /></button>
+        </form>
+        <p class="gate-note">Acesso restrito às pessoas convidadas.</p>
+      </div>
+    </main>
+    <script>import '../scripts/gate';</script>
+  </body>
+</html>

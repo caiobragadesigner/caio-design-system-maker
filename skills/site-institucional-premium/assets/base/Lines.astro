@@ -1,0 +1,6 @@
+---
+// Renders a heading as fixed lines. Spaces between spans keep the words apart when lines flow together.
+interface Props { lines: string[]; accentFrom?: number; }
+const { lines, accentFrom = Infinity } = Astro.props;
+---
+{lines.map((line, i) => <Fragment>{i > 0 && ' '}<span class:list={['line', { accent: i >= accentFrom }]}>{line}</span></Fragment>)}

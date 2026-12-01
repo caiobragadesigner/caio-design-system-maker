@@ -1,0 +1,18 @@
+[
+  {
+    "file": "site/public/images/nome-2400.webp",
+    "source": "Unsplash",
+    "source_page": "https://unsplash.com/photos/...",
+    "author": "Nome",
+    "license": "Unsplash License (https://unsplash.com/license)",
+    "original_width": 6000,
+    "original_height": 4000,
+    "width": 2400,
+    "height": 1600,
+    "bytes": 0,
+    "sha256": "",
+    "operation": "Center crop to 3:2; resize; WebP quality 76",
+    "illustrative": true,
+    "checked_for_third_party_marks": "AAAA-MM-DD"
+  }
+]
