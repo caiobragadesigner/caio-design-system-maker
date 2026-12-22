@@ -18,7 +18,7 @@ No fim, o polimento continua dependendo de um designer crítico.
 
 | Skill | O que faz |
 |---|---|
-| **[caio-design-system-maker](skills/caio-design-system-maker/)** | A principal. Um método em 7 etapas para criar, auditar e documentar design systems: descoberta, direção, fundações, tokens, componentes (com gráficos, tabelas e motion), crítica e DESIGN.md. Junta as boas práticas de Apple HIG, Material 3, Carbon, Atlassian, Polaris, impeccable e Emil Kowalski numa skill só, com uma lista explícita dos vícios do "design feito por IA". Créditos em [NOTICE.md](NOTICE.md). |
+| **[caio-design-system-maker](skills/caio-design-system-maker/)** | A principal. Um método em 7 etapas para criar, auditar e documentar design systems: descoberta, direção, fundações, tokens, componentes (com gráficos, tabelas e motion), crítica e documentação para pessoas e para IA (`DESIGN.md`, `AGENTS.md` e um arquivo por componente). Inclui um script que mede contraste e acha cor solta no código. Junta as boas práticas de Apple HIG, Material 3, Carbon, Atlassian, Polaris, impeccable e Emil Kowalski numa skill só, com uma lista explícita dos vícios do "design feito por IA". Créditos em [NOTICE.md](NOTICE.md). |
 | [site-institucional-premium](skills/site-institucional-premium/) | Método completo para criar ou refazer sites institucionais premium: investigação do site atual, pesquisa de referências, direções, construção, auditoria e publicação. Inclui modelos de documento (`PRODUCT`, `DESIGN`, `DIRECTION-CONTRACT`, `HANDOFF`) e código base em Astro. |
 
 ### De terceiros (recomendadas)
@@ -43,7 +43,7 @@ git clone https://github.com/caiobragadesigner/caio-design-system-maker.git
 cp -R caio-design-system-maker/skills/* ~/.claude/skills/
 ```
 
-Depois é só pedir, por exemplo: "cria um design system pra esse produto", "monta os tokens", "faz um dashboard com essas métricas" ou "critica essa tela".
+Depois é só pedir, por exemplo: "cria um design system pra esse produto", "monta os tokens", "faz um dashboard com essas métricas" ou "critica essa tela". Há prompts prontos em [11-prompts.md](skills/caio-design-system-maker/references/11-prompts.md).
 
 Para as de terceiros, siga o README de cada repositório.
 
@@ -59,6 +59,7 @@ Para as de terceiros, siga o README de cada repositório.
 - [GitHub Primer](https://primer.style)
 - [Vercel Geist](https://vercel.com/geist): enxuto e com personalidade
 - [Material 3](https://m3.material.io)
+- [Lume](https://lumeui.dev): referência de documentação feita também para IA, com `llms.txt`, `AGENTS.md` e regras contra invenção
 - [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines)
 
 ### Gráficos e tabelas

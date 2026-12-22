@@ -25,6 +25,7 @@ Documentação pública, lida em dezembro de 2026:
 - [IBM Carbon](https://carbondesignsystem.com): data visualization, data table, spacing, 2x grid
 - [Atlassian Design System](https://atlassian.design): design tokens, spacing, voice and tone
 - [Shopify Polaris](https://github.com/Shopify/polaris): content fundamentals, error messages, empty state, banner
+- [Lume Design System](https://lumeui.dev), de Jonathan Navarro (código MIT): documentação para IAs (`llms.txt`, `AGENTS.md`, um arquivo por componente, catálogo fechado e escolha rápida). Base das ideias de `10-camada-para-ia.md`, com texto próprio
 - [FT Visual Vocabulary](https://github.com/Financial-Times/chart-doctor/tree/main/visual-vocabulary), do Financial Times
 
-Apple, Material, Carbon, Atlassian, Polaris e Financial Times são marcas dos respectivos donos. Este repositório não é afiliado a nenhum deles.
+Apple, Material, Carbon, Atlassian, Polaris, Lume e Financial Times são marcas dos respectivos donos. Este repositório não é afiliado a nenhum deles.

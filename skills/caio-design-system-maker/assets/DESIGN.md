@@ -46,11 +46,12 @@ Modelo do caio-design-system-maker.
 
 | Papel | Token | Claro | Escuro | Onde e por quê |
 |---|---|---|---|---|
-| Ação primária | `color.action.primary` | | | |
-| Superfície | `color.bg.surface` | | | |
+| Ação primária | `color.action` | | | |
+| Superfície | `color.bg.surface-1` | | | |
 | Texto | `color.text` | | | |
 | Texto sutil | `color.text.subtle` | | | |
-| Borda | `color.border` | | | |
+| Divisória | `color.border` | | | |
+| Borda de controle | `color.border.control` | | | |
 | Sucesso / aviso / erro / info | `color.status.*` | | | |
 | Dados (categórica) | `color.data.1–8` | | | |
 
