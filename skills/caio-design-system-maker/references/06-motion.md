@@ -63,7 +63,7 @@ Qual usar:
 | `--dur-press` | 160ms | Press de botão (faixa 100–160ms) |
 | `--dur-tooltip` | 125ms | Tooltip, popover pequeno (125–200ms) |
 | `--dur-fast` | 200ms | Dropdown, select (150–250ms), troca de estado |
-| `--dur-overlay` | 250ms entrada / 200ms saída | Modal, overlay |
+| `--dur-overlay-in` / `--dur-overlay-out` | 250ms / 200ms | Modal, overlay |
 | `--dur-sheet` | 400–500ms | Drawer, sheet, toast |
 | `--dur-hero` | 600ms | Entrada focal de marketing (500–800ms) |
 | `--stagger-ui` | 30–80ms | Grupo termina em até ~300ms |

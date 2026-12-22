@@ -101,6 +101,8 @@ Para cada componente:
 8. **Boas práticas e o que evitar**, com exemplo.
 9. **Componentes relacionados.**
 
+Use um arquivo por componente, a partir de `assets/COMPONENTE.md`. O mesmo arquivo serve a pessoas e a agentes: veja [10-camada-para-ia.md](10-camada-para-ia.md).
+
 Documente de 5 a 10 componentes representativos primeiro (botão, input, select, card, navegação, tabela, modal, toast, mais um componente-assinatura) antes de expandir.
 
 **Tokens só do que se repete:** extraia um componente ou token quando o padrão se repete 3 ou mais vezes com a mesma intenção. Abstração prematura é pior que duplicação.

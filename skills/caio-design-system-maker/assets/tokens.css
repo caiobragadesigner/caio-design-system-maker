@@ -3,6 +3,7 @@
  * Três camadas: primitivo → semântico → componente.
  * Componentes só leem semânticos. Trocar de tema remapeia só a camada semântica.
  * Substitua os valores entre colchetes pelas decisões da etapa 3.
+ * Depois rode scripts/verificar-sistema.mjs: ele mede o contraste em todos os temas.
  */
 
 @layer tokens {
@@ -31,6 +32,24 @@
     --neutral-90: oklch(0.92 0.004 [H]);
     --neutral-94: oklch(0.95 0.003 [H]);
     --neutral-98: oklch(0.985 0.002 [H]);
+
+    /* Status: ponto de partida. Afaste do matiz da marca se os dois se confundirem. */
+    --success-20: oklch(0.28 0.05 150);
+    --success-30: oklch(0.40 0.09 150);
+    --success-80: oklch(0.86 0.08 150);
+    --success-95: oklch(0.96 0.025 150);
+    --warning-20: oklch(0.28 0.05 75);
+    --warning-30: oklch(0.40 0.09 75);
+    --warning-80: oklch(0.86 0.08 75);
+    --warning-95: oklch(0.96 0.025 75);
+    --danger-20: oklch(0.28 0.05 25);
+    --danger-30: oklch(0.40 0.09 25);
+    --danger-80: oklch(0.86 0.08 25);
+    --danger-95: oklch(0.96 0.025 25);
+    --info-20: oklch(0.28 0.05 250);
+    --info-30: oklch(0.40 0.09 250);
+    --info-80: oklch(0.86 0.08 250);
+    --info-95: oklch(0.96 0.025 250);
 
     /* Tipo */
     --font-display: "[Fonte display]", [fallback métrico], serif;
@@ -62,6 +81,8 @@
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
     --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    --ease-arrive: cubic-bezier(0.16, 1, 0.3, 1);
+    --dur-instant: 0ms;
     --dur-press: 160ms;
     --dur-tooltip: 125ms;
     --dur-fast: 200ms;
@@ -84,14 +105,22 @@
     --color-bg-surface-2: var(--neutral-90);
     --color-text: var(--neutral-10);
     --color-text-subtle: var(--neutral-30);
-    --color-border: var(--neutral-80);
+    --color-border: var(--neutral-80);         /* divisória; não identifica controle */
+    --color-border-control: var(--neutral-50); /* borda de campo e checkbox: ≥3:1 */
     --color-border-focus: var(--brand-40);
     --color-action: var(--brand-40);
     --color-on-action: var(--neutral-98);
     --color-action-container: var(--brand-90);
     --color-on-action-container: var(--brand-30);
-    /* status: success, warning, danger, info, cada um com bg e text */
-    /* dados: --color-data-1 … --color-data-8 numa ordem fixa testada para contraste entre vizinhas */
+    --color-status-success-bg: var(--success-95);
+    --color-status-success-text: var(--success-30);
+    --color-status-warning-bg: var(--warning-95);
+    --color-status-warning-text: var(--warning-30);
+    --color-status-danger-bg: var(--danger-95);
+    --color-status-danger-text: var(--danger-30);
+    --color-status-info-bg: var(--info-95);
+    --color-status-info-text: var(--info-30);
+    /* dados (definir na etapa 5): --color-data-1 … --color-data-8 numa ordem fixa testada para contraste entre vizinhas */
 
     /* Papéis de tipo (tokens compostos) */
     --type-body: 400 1rem/1.5 var(--font-text);
@@ -103,30 +132,62 @@
     color-scheme: light;
   }
 
-  /* ── 2b. SEMÂNTICOS · escuro (composto à parte, sem inversão mecânica) ── */
-  :root[data-theme="dark"] {
+  /* ── 2b. SEMÂNTICOS · escuro (composto à parte, sem inversão mecânica) ──
+   * :where() zera a especificidade do atributo. Sem ele, o tema escuro venceria
+   * os contextos da seção 2c e o alto contraste não funcionaria no escuro. */
+  :root:where([data-theme="dark"]) {
     --color-bg: var(--neutral-6);
     --color-bg-surface-1: var(--neutral-12);
     --color-bg-surface-2: var(--neutral-17);
     --color-text: var(--neutral-90);
     --color-text-subtle: var(--neutral-80);
     --color-border: var(--neutral-30);
+    --color-border-control: var(--neutral-50);
     --color-border-focus: var(--brand-80);
     --color-action: var(--brand-80);
     --color-on-action: var(--brand-20);
     --color-action-container: var(--brand-30);
     --color-on-action-container: var(--brand-90);
+    --color-status-success-bg: var(--success-20);
+    --color-status-success-text: var(--success-80);
+    --color-status-warning-bg: var(--warning-20);
+    --color-status-warning-text: var(--warning-80);
+    --color-status-danger-bg: var(--danger-20);
+    --color-status-danger-text: var(--danger-80);
+    --color-status-info-bg: var(--info-20);
+    --color-status-info-text: var(--info-80);
     color-scheme: dark;
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      /* repetir o mapeamento do escuro */
+    :root:where(:not([data-theme="light"])) {
+      /* Cópia exata do bloco acima. Mudou um, mude o outro. */
+      --color-bg: var(--neutral-6);
+      --color-bg-surface-1: var(--neutral-12);
+      --color-bg-surface-2: var(--neutral-17);
+      --color-text: var(--neutral-90);
+      --color-text-subtle: var(--neutral-80);
+      --color-border: var(--neutral-30);
+      --color-border-control: var(--neutral-50);
+      --color-border-focus: var(--brand-80);
+      --color-action: var(--brand-80);
+      --color-on-action: var(--brand-20);
+      --color-action-container: var(--brand-30);
+      --color-on-action-container: var(--brand-90);
+      --color-status-success-bg: var(--success-20);
+      --color-status-success-text: var(--success-80);
+      --color-status-warning-bg: var(--warning-20);
+      --color-status-warning-text: var(--warning-80);
+      --color-status-danger-bg: var(--danger-20);
+      --color-status-danger-text: var(--danger-80);
+      --color-status-info-bg: var(--info-20);
+      --color-status-info-text: var(--info-80);
+      color-scheme: dark;
     }
   }
 
   /* ── 2c. Contextos ─────────────────────────────────────────────────── */
   @media (prefers-contrast: more) {
-    :root { --color-text-subtle: var(--color-text); --color-border: var(--neutral-50); }
+    :root { --color-text-subtle: var(--color-text); --color-border: var(--neutral-50); --color-border-control: var(--color-text); }
   }
   @media (prefers-reduced-motion: reduce) {
     :root { --motion-distance: 0px; } /* mantém opacidade; tira deslocamento */

@@ -28,7 +28,7 @@ São defaults, não proibições: o pedido do usuário pode reconquistá-los. Ma
 - shadcn sem customização.
 
 **Cromo de template**
-- Eyebrow em CAIXA ALTA espaçada acima do título. **Banido sempre.**
+- Eyebrow em CAIXA ALTA espaçada acima do título. **Banido**, salvo pedido explícito.
 - Numeração 01/02/03 sem sequência real.
 - Metadados com ponto médio, "PALAVRA — fragmento", `→` no fim de todo link.
 - Uma palavra do título em itálico ou em outra cor.
